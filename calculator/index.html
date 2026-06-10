@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Simple Calculator</title>
+
+    <style>
+       button{
+    width:22%;
+    padding:12px;
+    margin:3px;
+    font-size:18px;
+    cursor:pointer;
+    border:none;
+    border-radius:10px;
+    background:#0077cc;
+    color:white;
+    transition:0.3s;
+}
+
+button:hover{
+    background:#005fa3;
+    transform:scale(1.05);
+}
+    </style>
+</head>
+
+<body>
+
+<div class="calculator">
+
+<h1>Calculator</h1>
+
+<input type="text" id="result">
+
+<br>
+
+<button onclick="addNumber('7')">7</button>
+<button onclick="addNumber('8')">8</button>
+<button onclick="addNumber('9')">9</button>
+<button onclick="addNumber('/')">/</button>
+
+<br>
+
+<button onclick="addNumber('4')">4</button>
+<button onclick="addNumber('5')">5</button>
+<button onclick="addNumber('6')">6</button>
+<button onclick="addNumber('*')">*</button>
+
+<br>
+
+<button onclick="addNumber('1')">1</button>
+<button onclick="addNumber('2')">2</button>
+<button onclick="addNumber('3')">3</button>
+<button onclick="addNumber('-')">-</button>
+
+<br>
+
+<button onclick="addNumber('0')">0</button>
+<button onclick="addNumber('.')">.</button>
+<button onclick="calculate()">=</button>
+<button onclick="addNumber('+')">+</button>
+
+<br>
+<button onclick="clearResult()">C</button>
+<button onclick="deleteLast()">⌫</button>
+
+</div>
+
+<script>
+function addNumber(value){
+    document.getElementById("result").value += value;
+}
+
+function clearResult(){
+    document.getElementById("result").value = "";
+}
+function deleteLast(){
+    let result = document.getElementById("result");
+    result.value = result.value.slice(0, -1);
+}
+
+function calculate(){
+    let result = document.getElementById("result");
+
+    result.value = eval(result.value);
+}
+</script>
+
+</body>
+</html>
