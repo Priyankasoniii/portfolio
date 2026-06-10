@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Quiz App</title>
+
+    <style>
+        body{
+            font-family: Arial, sans-serif;
+            background:#f4f4f4;
+            display:flex;
+            justify-content:center;
+            margin-top:50px;
+        }
+
+        .container{
+            background:white;
+            padding:30px;
+            width:500px;
+            border-radius:10px;
+            box-shadow:0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        h1{
+            text-align:center;
+        }
+
+        button{
+            margin-top:15px;
+            padding:10px 20px;
+            cursor:pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Quiz App</h1>
+
+    <h2 id="question">What does HTML stand for?</h2>
+
+<input type="radio" name="answer" id="a">
+<label id="option1">Hyper Text Markup Language</label>
+<br><br>
+
+<input type="radio" name="answer" id="b">
+<label id="option2">High Text Machine Language</label>
+<br><br>
+
+<input type="radio" name="answer" id="c">
+<label id="option3">Home Tool Markup Language</label>
+<br><br>
+
+<button onclick="checkAnswer()">Next</button>
+
+<p id="result"></p>
+
+<script>
+
+let currentQuestion = 0;
+let score = 0;
+
+const quiz = [
+{
+    question: "What does HTML stand for?",
+    options: [
+        "Hyper Text Markup Language",
+        "High Text Machine Language",
+        "Home Tool Markup Language"
+    ],
+    correct: 0
+},
+{
+    question: "Which language is used for styling web pages?",
+    options: [
+        "HTML",
+        "CSS",
+        "Python"
+    ],
+    correct: 1
+},
+{
+    question: "Which language is used for website interactivity?",
+    options: [
+        "JavaScript",
+        "C++",
+        "Java"
+    ],
+    correct: 0
+}
+];
+
+function loadQuestion(){
+
+    document.getElementById("question").innerHTML =
+    quiz[currentQuestion].question;
+
+    document.getElementById("option1").innerHTML =
+    quiz[currentQuestion].options[0];
+
+    document.getElementById("option2").innerHTML =
+    quiz[currentQuestion].options[1];
+
+    document.getElementById("option3").innerHTML =
+    quiz[currentQuestion].options[2];
+
+    document.getElementById("a").checked = false;
+    document.getElementById("b").checked = false;
+    document.getElementById("c").checked = false;
+}
+
+function checkAnswer(){
+
+    let selected = -1;
+
+    if(document.getElementById("a").checked) selected = 0;
+    if(document.getElementById("b").checked) selected = 1;
+    if(document.getElementById("c").checked) selected = 2;
+
+    if(selected === quiz[currentQuestion].correct){
+        score++;
+    }
+
+    currentQuestion++;
+
+    if(currentQuestion < quiz.length){
+        loadQuestion();
+    }
+    else{
+    document.querySelector(".container").innerHTML =
+    "<h2>Quiz Finished!</h2>" +
+    "<h3>Your Score: " + score + "/" + quiz.length + "</h3>" +
+    "<button onclick='location.reload()'>Restart Quiz</button>";
+}
+    }
+
+</script>
+</script>
+</body>
+</html>
